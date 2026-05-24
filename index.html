@@ -1,0 +1,2716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashra Gifts Hub | Luxury Curations & Bespoke Gifts</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Discover premium luxury hampers for birthdays, weddings, corporate gifting, and special moments. Bespoke hand-packaged gifts with express delivery.">
+    <meta name="keywords" content="luxury gifts, gift hamper, corporate hampers, wedding hampers, gourmet chocolate, bespoke gifting">
+    <meta name="author" content="Ashra Gifts Hub">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ashra Gifts Hub | Luxury Curations & Bespoke Gifts">
+    <meta property="og:description" content="Discover premium luxury hampers for birthdays, weddings, corporate gifting, and special moments. Bespoke hand-packaged gifts with express delivery.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=800">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           1. CSS Variables & Reset
+           ========================================== */
+        :root {
+            --bg-primary: #070707;
+            --bg-secondary: #0f0f0f;
+            --bg-tertiary: #161616;
+            --gold-primary: #D4AF37;
+            --gold-light: #F3E5AB;
+            --gold-dark: #9A7B1C;
+            --text-primary: #F5F5F7;
+            --text-secondary: #A1A1A6;
+            --text-muted: #6E6E73;
+            --border-gold: rgba(212, 175, 55, 0.15);
+            --border-light: rgba(255, 255, 255, 0.05);
+            --transition-smooth: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            --transition-fast: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold-primary) var(--bg-primary);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-primary);
+            border-radius: 4px;
+            border: 2px solid var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-dark);
+        }
+
+        /* ==========================================
+           2. Typography & Globals
+           ========================================== */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            color: var(--text-primary);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-fast);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        em {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--gold-primary);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        /* Highlight Selection */
+        ::selection {
+            background: var(--gold-primary);
+            color: var(--bg-primary);
+        }
+
+        /* Section Headings */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--gold-primary);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 32px;
+            }
+        }
+
+        /* ==========================================
+           3. Key Interactive & Luxury Features
+           ========================================== */
+        /* Custom Cursor */
+        .cursor-dot, .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--gold-primary);
+            box-shadow: 0 0 10px var(--gold-primary);
+        }
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--gold-primary);
+            transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s, opacity 0.3s;
+        }
+        body.cursor-active .cursor-dot,
+        body.cursor-active .cursor-outline {
+            opacity: 1;
+        }
+        body.cursor-hovering .cursor-outline {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(212, 175, 55, 0.05);
+            border-color: var(--gold-light);
+        }
+        body.cursor-hovering .cursor-dot {
+            transform: translate(-50%, -50%) scale(1.5);
+        }
+
+        /* Screen Reader Friendly cursor exclusion */
+        @media (max-width: 1024px) {
+            .cursor-dot, .cursor-outline {
+                display: none !important;
+            }
+        }
+
+        /* Ambient Mouse Glow */
+        .mouse-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(600px circle at var(--mouse-x, -1000px) var(--mouse-y, -1000px), rgba(212, 175, 55, 0.035), transparent 80%);
+            transition: opacity 0.3s ease;
+        }
+
+        /* Floating Particle Canvas */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-primary), var(--gold-light));
+            z-index: 10001;
+            box-shadow: 0 1px 10px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Preloader */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-primary);
+            z-index: 100000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.8s;
+        }
+        .loader-content {
+            text-align: center;
+        }
+        .loader-logo {
+            margin-bottom: 24px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .loader-logo svg {
+            width: 100px;
+            height: 100px;
+        }
+        .loader-circle {
+            stroke-dasharray: 283;
+            stroke-dashoffset: 283;
+            animation: drawCircle 2s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        }
+        .loader-monogram {
+            opacity: 0;
+            animation: fadeInMonogram 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards 0.8s;
+        }
+        .loader-title {
+            font-size: 24px;
+            letter-spacing: 0.4em;
+            color: var(--text-primary);
+            opacity: 0;
+            transform: translateY(10px);
+            animation: slideUpText 1s cubic-bezier(0.25, 1, 0.5, 1) forwards 1.2s;
+        }
+        .loader-subtitle {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.6em;
+            text-transform: uppercase;
+            color: var(--gold-primary);
+            margin-top: 8px;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: slideUpText 1s cubic-bezier(0.25, 1, 0.5, 1) forwards 1.4s;
+        }
+
+        @keyframes drawCircle {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+        @keyframes fadeInMonogram {
+            to {
+                opacity: 1;
+            }
+        }
+        @keyframes slideUpText {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Reveal on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.215, 0.61, 0.355, 1), transform 1.2s cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+        .reveal.reveal-left {
+            transform: translateX(-40px);
+        }
+        .reveal.reveal-right {
+            transform: translateX(40px);
+        }
+        .reveal.reveal-scale {
+            transform: scale(0.95);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translate(0) scale(1);
+        }
+
+        /* Back to Top Button */
+        #back-to-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(15, 15, 15, 0.8);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+        #back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        #back-to-top:hover {
+            background-color: var(--gold-primary);
+            color: var(--bg-primary);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            transform: translateY(-5px);
+        }
+
+        /* Glassmorphism Generic Card */
+        .glass-card {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(15px) saturate(180%);
+            -webkit-backdrop-filter: blur(15px) saturate(180%);
+            border: 1px solid var(--border-gold);
+            border-radius: 4px;
+            transition: var(--transition-smooth);
+        }
+
+        /* Luxury Glow Button Effects */
+        .btn-gold {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 36px;
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--bg-primary);
+            background-color: var(--gold-primary);
+            border: 1px solid var(--gold-primary);
+            border-radius: 2px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            z-index: 1;
+        }
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: skewX(-25deg);
+            transition: none;
+            z-index: -1;
+        }
+        .btn-gold:hover::before {
+            left: 150%;
+            transition: left 0.8s ease-in-out;
+        }
+        .btn-gold:hover {
+            color: var(--text-primary);
+            background-color: transparent;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
+            border-color: var(--gold-primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 36px;
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--text-primary);
+            background-color: transparent;
+            border: 1px solid var(--border-gold);
+            border-radius: 2px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            z-index: 1;
+        }
+        .btn-outline::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0%;
+            background-color: var(--gold-primary);
+            z-index: -1;
+            transition: var(--transition-smooth);
+        }
+        .btn-outline:hover::after {
+            height: 100%;
+        }
+        .btn-outline:hover {
+            color: var(--bg-primary);
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* 3D Tilt Card Container glare styling */
+        .tilt-card {
+            position: relative;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+        .card-glare {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            border-radius: inherit;
+            z-index: 3;
+            transition: background 0.1s ease;
+        }
+
+        /* ==========================================
+           4. Header & Navigation
+           ========================================== */
+        header.navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 997;
+            transition: var(--transition-smooth);
+        }
+        header.navbar.scrolled {
+            padding: 15px 60px;
+            background: rgba(7, 7, 7, 0.75);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        @media (max-width: 1024px) {
+            header.navbar {
+                padding: 20px 30px;
+            }
+            header.navbar.scrolled {
+                padding: 12px 30px;
+            }
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+        }
+        .nav-logo svg {
+            width: 45px;
+            height: 45px;
+        }
+        .nav-brand {
+            font-size: 20px;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            color: var(--text-primary);
+        }
+        .nav-brand span {
+            color: var(--gold-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        .nav-link {
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-secondary);
+            position: relative;
+            padding: 6px 0;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background-color: var(--gold-primary);
+            transition: var(--transition-fast);
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-primary);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        .nav-icon-btn {
+            font-size: 16px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            position: relative;
+        }
+        .nav-icon-btn:hover {
+            color: var(--gold-primary);
+            transform: scale(1.1);
+        }
+        .nav-icon-btn .badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: var(--gold-primary);
+            color: var(--bg-primary);
+            font-size: 9px;
+            font-weight: 700;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Mobile Menu Toggle */
+        .burger-menu {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 24px;
+            height: 16px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+        .burger-bar {
+            width: 100%;
+            height: 1.5px;
+            background-color: var(--text-primary);
+            transition: var(--transition-fast);
+        }
+        @media (max-width: 1024px) {
+            .burger-menu {
+                display: flex;
+            }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 320px;
+                height: 100vh;
+                background-color: rgba(10, 10, 10, 0.98);
+                border-left: 1px solid var(--border-gold);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 35px;
+                padding: 80px 40px;
+                transition: var(--transition-smooth);
+                z-index: 999;
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .burger-menu.active .burger-bar:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+            .burger-menu.active .burger-bar:nth-child(2) {
+                opacity: 0;
+            }
+            .burger-menu.active .burger-bar:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+        }
+
+        /* ==========================================
+           5. Hero Section
+           ========================================== */
+        #hero {
+            height: 100vh;
+            min-height: 700px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(to bottom, rgba(7, 7, 7, 0.3) 0%, rgba(7, 7, 7, 0.8) 100%), 
+                              url('https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+            transform: scale(1.05);
+            transition: transform 10s ease-out;
+        }
+        #hero.loaded .hero-bg {
+            transform: scale(1);
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 30%, rgba(7, 7, 7, 0.95) 100%);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+        .hero-tagline {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            color: var(--gold-primary);
+            margin-bottom: 24px;
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUpIn 1s cubic-bezier(0.25, 1, 0.5, 1) forwards 1.8s;
+        }
+        .hero-title {
+            font-size: clamp(40px, 6vw, 76px);
+            font-weight: 500;
+            line-height: 1.15;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUpIn 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards 2.0s;
+        }
+        .hero-title span {
+            color: var(--gold-light);
+            text-shadow: 0 0 40px rgba(243, 229, 171, 0.15);
+        }
+        .hero-desc {
+            font-size: clamp(15px, 2vw, 18px);
+            font-weight: 300;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 48px;
+            line-height: 1.7;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUpIn 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards 2.2s;
+        }
+        .hero-ctas {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUpIn 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards 2.4s;
+        }
+        @media (max-width: 576px) {
+            .hero-ctas {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero-ctas .btn-gold,
+            .hero-ctas .btn-outline {
+                width: 100%;
+            }
+        }
+        
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeUpIn 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards 2.8s;
+        }
+        .scroll-mouse {
+            width: 20px;
+            height: 32px;
+            border: 1px solid var(--text-muted);
+            border-radius: 10px;
+            position: relative;
+        }
+        .scroll-wheel {
+            width: 2px;
+            height: 6px;
+            background-color: var(--gold-primary);
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 1px;
+            animation: scrollWheel 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollWheel {
+            0% {
+                top: 6px;
+                opacity: 1;
+            }
+            70% {
+                top: 18px;
+                opacity: 0;
+            }
+            100% {
+                top: 6px;
+                opacity: 0;
+            }
+        }
+        @keyframes fadeUpIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==========================================
+           6. About Section
+           ========================================== */
+        #about {
+            padding: 150px 0;
+            position: relative;
+            z-index: 2;
+            background-color: var(--bg-secondary);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 80px;
+            align-items: center;
+        }
+        @media (max-width: 1024px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+        .about-subtitle {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--gold-primary);
+        }
+        .about-title {
+            font-size: clamp(30px, 4vw, 48px);
+            line-height: 1.25;
+        }
+        .about-text {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+        .about-text-lead {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--gold-light);
+            line-height: 1.6;
+            border-left: 2px solid var(--gold-primary);
+            padding-left: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .about-pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        @media (max-width: 768px) {
+            .about-pillars {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .pillar-card {
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .pillar-card:hover {
+            border-color: var(--gold-primary);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.08);
+            transform: translateY(-5px);
+        }
+        .pillar-icon {
+            font-size: 28px;
+            color: var(--gold-primary);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+        .pillar-card h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .pillar-card p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .about-image-container {
+            position: relative;
+        }
+        .about-image-wrapper {
+            position: relative;
+            border: 1px solid var(--border-gold);
+            padding: 15px;
+            border-radius: 4px;
+        }
+        .about-img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 2px;
+            filter: grayscale(20%) brightness(85%);
+            transition: var(--transition-smooth);
+        }
+        .about-image-wrapper:hover .about-img {
+            filter: grayscale(0%) brightness(100%);
+            transform: scale(1.02);
+        }
+        /* Geometric decorative element */
+        .about-image-deco {
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            width: 150px;
+            height: 150px;
+            border-left: 2px solid var(--gold-primary);
+            border-bottom: 2px solid var(--gold-primary);
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.4;
+            transition: var(--transition-smooth);
+        }
+        .about-image-container:hover .about-image-deco {
+            transform: translate(-10px, 10px);
+            opacity: 0.8;
+        }
+
+        /* ==========================================
+           7. Featured Hampers Section
+           ========================================== */
+        #featured {
+            padding: 150px 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hamper-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        @media (max-width: 1200px) {
+            .hamper-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .hamper-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hamper-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+        .hamper-card:hover {
+            border-color: var(--gold-primary);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(212, 175, 55, 0.1);
+        }
+
+        .hamper-img-container {
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            position: relative;
+        }
+        .hamper-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+            filter: brightness(80%) grayscale(10%);
+        }
+        .hamper-card:hover .hamper-img {
+            transform: scale(1.1);
+            filter: brightness(100%) grayscale(0);
+        }
+        
+        /* Shimmer Glare overlay */
+        .card-glare {
+            background: transparent;
+        }
+
+        .hamper-tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 6px 14px;
+            font-size: 9px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            background-color: rgba(7, 7, 7, 0.85);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            border-radius: 2px;
+            z-index: 2;
+        }
+
+        .hamper-info {
+            padding: 30px;
+            text-align: center;
+        }
+        .hamper-title {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            transition: var(--transition-fast);
+        }
+        .hamper-card:hover .hamper-title {
+            color: var(--gold-primary);
+        }
+        .hamper-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 300;
+            margin-bottom: 24px;
+            min-height: 58px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .hamper-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hamper-price-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 12px 0;
+            background-color: transparent;
+            border: 1px solid var(--border-gold);
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border-radius: 2px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+        .hamper-card:hover .hamper-price-btn {
+            background-color: var(--gold-primary);
+            color: var(--bg-primary);
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+        }
+
+        /* ==========================================
+           8. Why Choose Us Section
+           ========================================== */
+        #why-choose-us {
+            padding: 150px 0;
+            background-color: var(--bg-secondary);
+            position: relative;
+            z-index: 2;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 100px;
+        }
+        @media (max-width: 1024px) {
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .why-card {
+            padding: 40px 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .why-card:hover {
+            border-color: var(--gold-primary);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.08);
+            transform: translateY(-5px);
+        }
+        .why-icon-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: rgba(212, 175, 55, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: var(--gold-primary);
+            transition: var(--transition-smooth);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+        .why-card:hover .why-icon-circle {
+            background-color: var(--gold-primary);
+            color: var(--bg-primary);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        .why-card h3 {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        .why-card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* Stats Grid */
+        .stats-container {
+            border-top: 1px solid var(--border-light);
+            padding-top: 80px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 576px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 600;
+            color: var(--gold-primary);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+        }
+        .stat-label {
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-secondary);
+        }
+
+        /* ==========================================
+           9. Testimonials Section
+           ========================================== */
+        #testimonials {
+            padding: 150px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonials-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            padding: 40px 0;
+        }
+        
+        .testimonial-slider {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            width: 300%; /* For 3 slides */
+        }
+        
+        .testimonial-slide {
+            width: 33.333%;
+            flex-shrink: 0;
+            text-align: center;
+            padding: 0 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        @media (max-width: 576px) {
+            .testimonial-slide {
+                padding: 0 10px;
+            }
+        }
+
+        .testimonial-quote-icon {
+            font-size: 48px;
+            color: var(--gold-primary);
+            opacity: 0.3;
+            text-shadow: 0 0 10px var(--gold-primary);
+        }
+
+        .testimonial-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(18px, 3.5vw, 24px);
+            font-weight: 400;
+            line-height: 1.7;
+            font-style: italic;
+            color: var(--text-primary);
+        }
+
+        .testimonial-stars {
+            display: flex;
+            gap: 6px;
+            color: var(--gold-primary);
+            font-size: 14px;
+        }
+
+        .testimonial-client {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        .client-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid var(--gold-primary);
+            object-fit: cover;
+            padding: 3px;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+        }
+        .client-info {
+            text-align: left;
+        }
+        .client-name {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        .client-role {
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* Testimonial navigation */
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        .nav-dot.active {
+            background-color: var(--gold-primary);
+            transform: scale(1.3);
+            box-shadow: 0 0 8px var(--gold-primary);
+        }
+
+        /* ==========================================
+           10. Gallery Section
+           ========================================== */
+        #gallery {
+            padding: 150px 0;
+            background-color: var(--bg-secondary);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Pinterest Masonry Grid */
+        .gallery-masonry {
+            columns: 3 320px;
+            column-gap: 24px;
+            width: 100%;
+        }
+
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            border: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        .gallery-item:hover {
+            border-color: var(--gold-primary);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            display: block;
+            filter: brightness(80%) grayscale(15%);
+            transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1), filter 0.8s ease;
+        }
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.08);
+            filter: brightness(100%) grayscale(0);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(7, 7, 7, 0.9) 0%, rgba(7, 7, 7, 0.1) 80%);
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            transition: var(--transition-smooth);
+            z-index: 2;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-cat {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--gold-primary);
+            margin-bottom: 6px;
+            transform: translateY(15px);
+            transition: var(--transition-smooth);
+        }
+        .gallery-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-primary);
+            transform: translateY(15px);
+            transition: var(--transition-smooth) 0.1s;
+        }
+        .gallery-item:hover .gallery-cat,
+        .gallery-item:hover .gallery-title {
+            transform: translateY(0);
+        }
+
+        /* Lightbox Modal */
+        #lightbox-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(7, 7, 7, 0.95);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 100000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+        }
+        #lightbox-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 85%;
+            transform: scale(0.95);
+            transition: var(--transition-smooth);
+        }
+        #lightbox-modal.active .lightbox-content {
+            transform: scale(1);
+        }
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border: 1px solid var(--border-gold);
+            border-radius: 2px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+        }
+        .lightbox-caption {
+            text-align: center;
+            margin-top: 15px;
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--gold-light);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            font-size: 24px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        .lightbox-close:hover {
+            color: var(--gold-primary);
+            transform: scale(1.1);
+        }
+
+        /* ==========================================
+           11. CTA Banner Section
+           ========================================== */
+        #cta {
+            padding: 120px 0;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+        .cta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(to right, rgba(7, 7, 7, 0.95) 40%, rgba(7, 7, 7, 0.5) 100%),
+                              url('https://images.unsplash.com/photo-1512909006721-3d6018887383?q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+        .cta-title {
+            font-size: clamp(32px, 5vw, 54px);
+            font-weight: 500;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+        .cta-desc {
+            font-size: 16px;
+            color: var(--text-secondary);
+            font-weight: 300;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        /* ==========================================
+           12. Footer Section
+           ========================================== */
+        footer {
+            background-color: #050505;
+            border-top: 1px solid var(--border-light);
+            padding: 100px 0 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 0.8fr 1.2fr;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 50px;
+            }
+        }
+        @media (max-width: 576px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        .footer-logo-col {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .footer-logo-col svg {
+            width: 50px;
+            height: 50px;
+        }
+        .footer-brand {
+            font-size: 22px;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+        }
+        .footer-brand span {
+            color: var(--gold-primary);
+        }
+        .footer-desc {
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+        .footer-socials {
+            display: flex;
+            gap: 16px;
+        }
+        .social-link {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--border-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            color: var(--text-secondary);
+            transition: var(--transition-smooth);
+        }
+        .social-link:hover {
+            color: var(--bg-primary);
+            background-color: var(--gold-primary);
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            font-size: 16px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-primary);
+            margin-bottom: 25px;
+            position: relative;
+        }
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 30px;
+            height: 1.5px;
+            background-color: var(--gold-primary);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .footer-link {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+        .footer-link:hover {
+            color: var(--gold-primary);
+            padding-left: 5px;
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+        .contact-item i {
+            color: var(--gold-primary);
+            font-size: 14px;
+            margin-top: 3px;
+        }
+
+        .footer-subscribe-col {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .subscribe-form {
+            position: relative;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .subscribe-input {
+            width: 100%;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: 2px;
+            padding: 16px 50px 16px 20px;
+            font-size: 13px;
+            color: var(--text-primary);
+            font-family: inherit;
+            transition: var(--transition-fast);
+        }
+        .subscribe-input:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+        .subscribe-btn {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--gold-primary);
+            cursor: pointer;
+            font-size: 16px;
+            transition: var(--transition-fast);
+        }
+        .subscribe-btn:hover {
+            color: var(--gold-light);
+            transform: translateY(-50%) translateX(3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-light);
+            padding-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+        @media (max-width: 768px) {
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+        
+        .footer-legal-links {
+            display: flex;
+            gap: 24px;
+        }
+        .footer-legal-link:hover {
+            color: var(--gold-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="progressBar"></div>
+
+    <!-- Ambient Mouse Glow -->
+    <div class="mouse-glow" id="mouseGlow"></div>
+
+    <!-- Floating Canvas Particles Background -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-outline" id="cursorOutline"></div>
+
+    <!-- ==========================================
+       Preloader Overlay
+       ========================================== -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Elegant Circular Crest -->
+                    <circle cx="50" cy="50" r="44" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="280" stroke-dashoffset="280" class="loader-circle"></circle>
+                    <!-- Interlocking Luxury Monogram A G -->
+                    <g class="loader-monogram">
+                        <!-- 'A' Monogram element -->
+                        <path d="M42 58L48 33H52L58 58H53L51.5 50H44.5L43 58H42ZM45.5 45H50.5L48 36L45.5 45Z" fill="#D4AF37"></path>
+                        <!-- 'G' Monogram element -->
+                        <path d="M57 44C57 39 53 36 48 36C43 36 39 39 39 45C39 51 43 54 48 54C52 54 55 51 55 48V46H49V44H57V49C57 53 53 56 48 56C42 56 36 52 36 45C36 38 42 34 48 34C52 34 55 36 57 39" fill="#D4AF37" style="mix-blend-mode: overlay; opacity: 0.75;"></path>
+                        <!-- Crown accent -->
+                        <path d="M46 23L50 27L54 23L57 28H43L46 23Z" fill="#D4AF37"></path>
+                    </g>
+                </svg>
+            </div>
+            <h1 class="loader-title">ASHRA GIFTS HUB</h1>
+            <div class="loader-subtitle">Bespoke luxury curations</div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+       Header / Navigation Bar
+       ========================================== -->
+    <header class="navbar" id="navbar">
+        <a href="#" class="nav-logo" aria-label="Ashra Gifts Hub Homepage">
+            <!-- Luxury logo symbol -->
+            <svg width="45" height="45" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="43" stroke="#D4AF37" stroke-width="1.5"></circle>
+                <path d="M44 58L48 36H52L56 58H52L51 52H45L44 58ZM46 48H50L48 39L46 48Z" fill="#D4AF37"></path>
+                <path d="M57 44C57 39 53 36 48 36C43 36 39 39 39 45C39 51 43 54 48 54C52 54 55 51 55 48V46H49V44H57V49C57 53 53 56 48 56C42 56 36 52 36 45C36 38 42 34 48 34C52 34 55 36 57 39" fill="#D4AF37" opacity="0.75" style="mix-blend-mode: overlay;"></path>
+            </svg>
+            <div class="nav-brand">ASHRA GIFTS<span> HUB</span></div>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#hero" class="nav-link active">Home</a>
+            <a href="#about" class="nav-link">Our Story</a>
+            <a href="#featured" class="nav-link">Collections</a>
+            <a href="#why-choose-us" class="nav-link">Craftsmanship</a>
+            <a href="#gallery" class="nav-link">Gallery</a>
+            <a href="#testimonials" class="nav-link">Reviews</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="nav-icon-btn" aria-label="Search Catalog" style="background: none; border: none;"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <button class="nav-icon-btn" aria-label="View Shopping Cart" style="background: none; border: none;"><i class="fa-solid fa-bag-shopping"></i><span class="badge">2</span></button>
+            <div class="burger-menu" id="burgerMenu" aria-label="Toggle navigation menu">
+                <span class="burger-bar"></span>
+                <span class="burger-bar"></span>
+                <span class="burger-bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+       1. Hero Section
+       ========================================== -->
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <span class="hero-tagline">Exquisite Gifting Experiences</span>
+            <h1 class="hero-title">Luxury Gifts <br><span>Crafted to Impress</span></h1>
+            <p class="hero-desc">Exclusive premium hampers tailored for birthdays, high-end weddings, corporate landmarks, and the absolute finest celebratory moments.</p>
+            <div class="hero-ctas">
+                <a href="#featured" class="btn-gold">Explore Collection</a>
+                <a href="#contact" class="btn-outline">Customize Hamper</a>
+            </div>
+        </div>
+
+        <div class="hero-scroll-indicator">
+            <span>Scroll Down</span>
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       2. About Section
+       ========================================== -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                
+                <div class="about-content reveal reveal-left">
+                    <span class="about-subtitle">Artisanal Craftsmanship</span>
+                    <h2 class="about-title">The Art of <em>Gifting</em>, Refined</h2>
+                    <p class="about-text-lead">We believe that a gift is a physical extension of your sentiments. It should be nothing short of breathtaking.</p>
+                    <p class="about-text">At Gift Hamper, we curate only the rarest goods from international artisans. Every item is hand-selected, nested in premium custom velvet or satin boxes, and signed off with our signature luxury wax seal. It is not just packaging; it is an unforgettable sensory unveiling.</p>
+                    
+                    <div class="about-pillars">
+                        <div class="pillar-card glass-card">
+                            <i class="fa-solid fa-gem pillar-icon"></i>
+                            <h3>Rare Curation</h3>
+                            <p>Artisanal products imported globally.</p>
+                        </div>
+                        <div class="pillar-card glass-card">
+                            <i class="fa-solid fa-gift pillar-icon"></i>
+                            <h3>Bespoke Fitout</h3>
+                            <p>Custom ribbon hot-stampings & wax seals.</p>
+                        </div>
+                        <div class="pillar-card glass-card">
+                            <i class="fa-solid fa-compass pillar-icon"></i>
+                            <h3>White-Glove</h3>
+                            <p>Hand-delivered in temperature control.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-image-container reveal reveal-right">
+                    <div class="about-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?q=80&w=800" alt="Exquisitely wrapped luxury gift box with golden silk ribbon" class="about-img">
+                        <div class="about-image-deco"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       3. Featured Hampers Section
+       ========================================== */ -->
+    <section id="featured">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">The Curations</span>
+                <h2 class="section-title">Featured <em>Hampers</em></h2>
+            </div>
+
+            <div class="hamper-grid">
+                
+                <!-- Card 1: Chocolate Hamper -->
+                <div class="hamper-card tilt-card reveal reveal-scale">
+                    <div class="card-glare"></div>
+                    <div class="hamper-img-container">
+                        <span class="hamper-tag">Gourmet</span>
+                        <img src="https://images.unsplash.com/photo-1549007994-cb92ca817bc7?q=80&w=800" alt="Luxury Chocolate Hamper containing truffles and gold dust bars" class="hamper-img">
+                    </div>
+                    <div class="hamper-info">
+                        <h3 class="hamper-title">The Chocolate Hamper</h3>
+                        <p class="hamper-desc">Artisanal dark cacao, dust-gold truffles, and hand-poured ganache selections from master chocolatiers.</p>
+                        <div class="hamper-footer">
+                            <button class="hamper-price-btn" aria-label="Purchase Chocolate Hamper for 185 Dollars">
+                                <span>Add to Bag &bull; $185</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Wedding Hamper -->
+                <div class="hamper-card tilt-card reveal reveal-scale" style="transition-delay: 0.1s;">
+                    <div class="card-glare"></div>
+                    <div class="hamper-img-container">
+                        <span class="hamper-tag">Ceremonial</span>
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800" alt="Wedding Hamper with vintage champagne bottles and crystal flutes" class="hamper-img">
+                    </div>
+                    <div class="hamper-info">
+                        <h3 class="hamper-title">The Wedding Hamper</h3>
+                        <p class="hamper-desc">Premium vintage Champagne, dual custom-engraved crystal flutes, silk linens, and organic lavender sachets.</p>
+                        <div class="hamper-footer">
+                            <button class="hamper-price-btn" aria-label="Purchase Wedding Hamper for 320 Dollars">
+                                <span>Add to Bag &bull; $320</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Corporate Hamper -->
+                <div class="hamper-card tilt-card reveal reveal-scale" style="transition-delay: 0.2s;">
+                    <div class="card-glare"></div>
+                    <div class="hamper-img-container">
+                        <span class="hamper-tag">Executive</span>
+                        <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=800" alt="Corporate Hamper featuring premium writing utilities and leather binder" class="hamper-img">
+                    </div>
+                    <div class="hamper-info">
+                        <h3 class="hamper-title">The Corporate Hamper</h3>
+                        <p class="hamper-desc">Full-grain leather notebooks, gold-plated calligraphy pens, single-estate dark roast, and fine crystal coasters.</p>
+                        <div class="hamper-footer">
+                            <button class="hamper-price-btn" aria-label="Purchase Corporate Hamper for 240 Dollars">
+                                <span>Add to Bag &bull; $240</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Festive Hamper -->
+                <div class="hamper-card tilt-card reveal reveal-scale" style="transition-delay: 0.3s;">
+                    <div class="card-glare"></div>
+                    <div class="hamper-img-container">
+                        <span class="hamper-tag">Seasonal</span>
+                        <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=800" alt="Festive Hamper with seasonal fruits, fine nuts, and sparkling wine" class="hamper-img">
+                    </div>
+                    <div class="hamper-info">
+                        <h3 class="hamper-title">The Festive Hamper</h3>
+                        <p class="hamper-desc">Golden holiday sparkles, spiced organic nuts, premium fruit preserves, and botanical sparkling extracts.</p>
+                        <div class="hamper-footer">
+                            <button class="hamper-price-btn" aria-label="Purchase Festive Hamper for 210 Dollars">
+                                <span>Add to Bag &bull; $210</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       4. Why Choose Us Section
+       ========================================== -->
+    <section id="why-choose-us">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">The Prestige Standard</span>
+                <h2 class="section-title">Why Choose <em>Us</em></h2>
+            </div>
+
+            <div class="why-grid">
+                
+                <div class="why-card glass-card reveal">
+                    <div class="why-icon-circle">
+                        <i class="fa-solid fa-ribbon"></i>
+                    </div>
+                    <h3>Premium Packaging</h3>
+                    <p>Rigid board chest packaging lined with double-faced satin lining, sealed with hand-poured custom stamp wax.</p>
+                </div>
+
+                <div class="why-card glass-card reveal" style="transition-delay: 0.1s;">
+                    <div class="why-icon-circle">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3>Handcrafted Gifts</h3>
+                    <p>Each item checked, padded, and wrapped by professional styling curators for breathtaking spatial alignment.</p>
+                </div>
+
+                <div class="why-card glass-card reveal" style="transition-delay: 0.2s;">
+                    <div class="why-icon-circle">
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+                    </div>
+                    <h3>Same-Day Delivery</h3>
+                    <p>Dispatched in custom temperature-regulated compartments to ensure champagne remains chilled and truffles stay firm.</p>
+                </div>
+
+                <div class="why-card glass-card reveal" style="transition-delay: 0.3s;">
+                    <div class="why-icon-circle">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h3>Custom Branding</h3>
+                    <p>Elevate corporate impressions with custom hot-foil logos, custom ribbon weaves, and bespoke welcome greeting videos.</p>
+                </div>
+
+            </div>
+
+            <!-- Stats Counter Grid -->
+            <div class="stats-container reveal">
+                <div class="stats-grid">
+                    
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="12500">0</span>
+                        <span class="stat-label">Hampers Curated</span>
+                    </div>
+
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="99" data-suffix=".4%">0</span>
+                        <span class="stat-label">Satisfaction Rate</span>
+                    </div>
+
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="45">0</span>
+                        <span class="stat-label">Global Artisans</span>
+                    </div>
+
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="15">0</span>
+                        <span class="stat-label">Years of Mastery</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+       5. Testimonials Section
+       ========================================== -->
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">Voices of Gratitude</span>
+                <h2 class="section-title">Our Client <em>Endorsements</em></h2>
+            </div>
+
+            <div class="testimonials-wrapper reveal">
+                <div class="testimonial-slider" id="testimonialSlider">
+                    
+                    <!-- Slide 1 -->
+                    <div class="testimonial-slide">
+                        <i class="fa-solid fa-quote-left testimonial-quote-icon"></i>
+                        <p class="testimonial-text">"The corporate hampers we ordered for our key stakeholders were masterpieces. The wax seal, the layout, the quality of the leather goods—it left a profound impression. Phenomenal service."</p>
+                        <div class="testimonial-stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="testimonial-client">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150" alt="Executive Client Alexander Vance" class="client-avatar">
+                            <div class="client-info">
+                                <h4 class="client-name">Alexander Vance</h4>
+                                <span class="client-role">Managing Director, Zenith Global</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="testimonial-slide">
+                        <i class="fa-solid fa-quote-left testimonial-quote-icon"></i>
+                        <p class="testimonial-text">"For our boutique wedding registry, we wanted something that felt like luxury poetry. Gift Hamper crafted custom velvet boxes with champagne and engraved flutes. Our guests were mesmerized."</p>
+                        <div class="testimonial-stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="testimonial-client">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150" alt="Premium Client Vivienne Sterling" class="client-avatar">
+                            <div class="client-info">
+                                <h4 class="client-name">Vivienne Sterling</h4>
+                                <span class="client-role">Founder, Sterling Design Studio</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="testimonial-slide">
+                        <i class="fa-solid fa-quote-left testimonial-quote-icon"></i>
+                        <p class="testimonial-text">"Absolutely the peak of luxury. The chocolate truffles tasted divine, and the presentation felt like open-boxing a piece of high jewelery. This is my go-to luxury gifting recommendation."</p>
+                        <div class="testimonial-stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="testimonial-client">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=150" alt="Premium Client Charlotte Mercer" class="client-avatar">
+                            <div class="client-info">
+                                <h4 class="client-name">Charlotte Mercer</h4>
+                                <span class="client-role">Connoisseur & Editorial Director</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Slider Navigation -->
+                <div class="testimonial-nav">
+                    <span class="nav-dot active" onclick="currentSlide(0)"></span>
+                    <span class="nav-dot" onclick="currentSlide(1)"></span>
+                    <span class="nav-dot" onclick="currentSlide(2)"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       6. Gallery Section
+       ========================================== -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">Visual Pleasures</span>
+                <h2 class="section-title">The Gifting <em>Aesthetic</em></h2>
+            </div>
+
+            <!-- Pinterest-style Masonry Layout -->
+            <div class="gallery-masonry reveal">
+                
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1607344645866-009c320c5ab8?q=80&w=800" alt="Impeccable gold wrap detail" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-cat">Ribbon Detail</span>
+                        <h4 class="gallery-title">The Silk Wrap</h4>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1512909006721-3d6018887383?q=80&w=800" alt="Open holiday greeting hamper card" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-cat">Unboxing</span>
+                        <h4 class="gallery-title">The First Glimpse</h4>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1521485950395-bcfb5fc9d681?q=80&w=800" alt="Wrapping luxury package with scissors and twine" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-cat">Crafting</span>
+                        <h4 class="gallery-title">Precise Packing</h4>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1575201625405-f37f3747d6e6?q=80&w=800" alt="Champagne and organic strawberries presentation" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-cat">Curated Pairings</span>
+                        <h4 class="gallery-title">Champagne & Fruit</h4>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=800" alt="Tying the signature luxury bow" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-cat">The Artistry</span>
+                        <h4 class="gallery-title">Satin Handbows</h4>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1608686207856-001b95cf60ca?q=80&w=800" alt="Closing envelope with wax seal stamp" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-cat">Signature Authentication</span>
+                        <h4 class="gallery-title">The Wax Seal Stamp</h4>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Lightbox Modal -->
+    <div id="lightbox-modal" onclick="closeLightbox()">
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <span class="lightbox-close" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></span>
+            <img src="" alt="" class="lightbox-img" id="lightboxImg">
+            <h4 class="lightbox-caption" id="lightboxCaption"></h4>
+        </div>
+    </div>
+
+    <!-- ==========================================
+       7. CTA Banner
+       ========================================== -->
+    <section id="cta">
+        <div class="cta-bg"></div>
+        <div class="container">
+            <div class="cta-content reveal reveal-left">
+                <h2 class="cta-title">Make Every Gift <br><em>Unforgettable</em></h2>
+                <p class="cta-desc">Whether honoring board directors or showing devotion, our gifting advisors will help you craft a sensory journey. Reach out for bespoke commission slots.</p>
+                <a href="#contact" class="btn-gold">Begin Your Curation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       Contact Form / Customisation Section
+       ========================================== -->
+    <section id="contact" style="padding: 150px 0; position: relative; z-index: 2;">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">Custom Commissions</span>
+                <h2 class="section-title">Request a <em>Bespoke Curation</em></h2>
+            </div>
+            
+            <div style="max-width: 800px; margin: 0 auto;" class="reveal">
+                <form class="glass-card" style="padding: 50px; border-radius: 4px;" onsubmit="event.preventDefault(); alert('Your luxury inquiry has been received. A Gifting Advisor will contact you within 2 hours.');">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px;">
+                        <div>
+                            <label style="display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gold-light); margin-bottom: 10px; font-weight: 500;">Your Name</label>
+                            <input type="text" required style="width: 100%; padding: 14px; background: rgba(7, 7, 7, 0.6); border: 1px solid var(--border-light); color: var(--text-primary); font-family: inherit; font-size: 13px;" placeholder="Vivienne Sterling">
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gold-light); margin-bottom: 10px; font-weight: 500;">Email Address</label>
+                            <input type="email" required style="width: 100%; padding: 14px; background: rgba(7, 7, 7, 0.6); border: 1px solid var(--border-light); color: var(--text-primary); font-family: inherit; font-size: 13px;" placeholder="vivienne@sterling.design">
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px;">
+                        <div>
+                            <label style="display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gold-light); margin-bottom: 10px; font-weight: 500;">Occasion / Purpose</label>
+                            <select style="width: 100%; padding: 14px; background: rgba(7, 7, 7, 0.9); border: 1px solid var(--border-light); color: var(--text-primary); font-family: inherit; font-size: 13px;">
+                                <option>Corporate Milestone</option>
+                                <option>Bespoke Wedding Gifting</option>
+                                <option>Anniversary / Birthday Celebration</option>
+                                <option>Other Special Occasion</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gold-light); margin-bottom: 10px; font-weight: 500;">Desired Quantity</label>
+                            <input type="number" min="1" value="1" style="width: 100%; padding: 14px; background: rgba(7, 7, 7, 0.6); border: 1px solid var(--border-light); color: var(--text-primary); font-family: inherit; font-size: 13px;">
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 40px;">
+                        <label style="display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gold-light); margin-bottom: 10px; font-weight: 500;">Specific Request details (Preferred goods, budget, customized greetings)</label>
+                        <textarea rows="5" style="width: 100%; padding: 14px; background: rgba(7, 7, 7, 0.6); border: 1px solid var(--border-light); color: var(--text-primary); font-family: inherit; font-size: 13px; resize: vertical;" placeholder="Include any preferences e.g., custom gold foil logo, chilled champagne delivery, specific chocolates..."></textarea>
+                    </div>
+                    <div style="text-align: center;">
+                        <button type="submit" class="btn-gold" style="padding: 16px 50px;">Send Luxury Inquiry</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       8. Footer Section
+       ========================================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                
+                <!-- Column 1: Brand Info -->
+                <div class="footer-logo-col">
+                    <a href="#" class="nav-logo" style="margin-bottom: 10px;">
+                        <svg width="45" height="45" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="43" stroke="#D4AF37" stroke-width="1.5"></circle>
+                            <path d="M44 58L48 36H52L56 58H52L51 52H45L44 58ZM46 48H50L48 39L46 48Z" fill="#D4AF37"></path>
+                            <path d="M57 44C57 39 53 36 48 36C43 36 39 39 39 45C39 51 43 54 48 54C52 54 55 51 55 48V46H49V44H57V49C57 53 53 56 48 56C42 56 36 52 36 45C36 38 42 34 48 34C52 34 55 36 57 39" fill="#D4AF37" opacity="0.75" style="mix-blend-mode: overlay;"></path>
+                        </svg>
+                        <div class="footer-brand">ASHRA GIFTS<span> HUB</span></div>
+                    </a>
+                    <p class="footer-desc">Curator of the world's most premium luxury hampers. We elevate the art of sensory giving to leave lasting executive and romantic impressions.</p>
+                    <div class="footer-socials">
+                        <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" aria-label="Instagram Page"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://pinterest.com" target="_blank" rel="noopener" class="social-link" aria-label="Pinterest Page"><i class="fa-brands fa-pinterest"></i></a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener" class="social-link" aria-label="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn Page"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h3 class="footer-title">Collections</h3>
+                    <ul class="footer-links">
+                        <li><a href="#featured" class="footer-link">The Gourmet Series</a></li>
+                        <li><a href="#featured" class="footer-link">Bridal & Weddings</a></li>
+                        <li><a href="#featured" class="footer-link">Corporate Executive</a></li>
+                        <li><a href="#featured" class="footer-link">Seasonal & Holidays</a></li>
+                        <li><a href="#about" class="footer-link">Bespoke Customizer</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Contact Details -->
+                <div>
+                    <h3 class="footer-title">The Maison</h3>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>742 Rue de l'Elysée,<br>Suite 800, Paris</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+33 (0) 1 42 68 53 00</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>maison@ashragiftshub.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 4: Newsletter Subscription -->
+                <div class="footer-subscribe-col">
+                    <h3 class="footer-title">The Registry</h3>
+                    <p class="footer-desc">Subscribe to receive exclusive access to limited-edition seasonal curations and bespoke lifestyle notes.</p>
+                    <form class="subscribe-form" onsubmit="event.preventDefault(); alert('Subscribed to luxury updates.');">
+                        <input type="email" placeholder="Your Email Address" required class="subscribe-input" aria-label="Subscriber Email">
+                        <button type="submit" class="subscribe-btn" aria-label="Submit subscription"><i class="fa-solid fa-arrow-right-long"></i></button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ashra Gifts Hub. All rights reserved. Crafted for visual excellence.</p>
+                <div class="footer-legal-links">
+                    <a href="#" class="footer-legal-link">Privacy Policy</a>
+                    <a href="#" class="footer-legal-link">Terms of Service</a>
+                    <a href="#" class="footer-legal-link">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" aria-label="Scroll back to top of the page">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- ==========================================
+       JavaScript Logic
+       ========================================== -->
+    <script>
+        /* ==========================================
+           1. Window Preloader Setup
+           ========================================== */
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            const hero = document.getElementById('hero');
+            
+            // Allow animation to complete, then fade out
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+                hero.classList.add('loaded');
+                document.body.classList.add('cursor-active');
+            }, 2000);
+        });
+
+        /* ==========================================
+           2. Scroll Progress Bar
+           ========================================== */
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        /* ==========================================
+           3. Mouse Glow Coordination
+           ========================================== */
+        const mouseGlow = document.getElementById('mouseGlow');
+        window.addEventListener('mousemove', (e) => {
+            document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
+            document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+        });
+
+        /* ==========================================
+           4. Custom Luxury Cursor physics
+           ========================================== */
+        const cursorDot = document.getElementById('cursorDot');
+        const cursorOutline = document.getElementById('cursorOutline');
+        
+        let cursorX = 0;
+        let cursorY = 0;
+        let outlineX = 0;
+        let outlineY = 0;
+        
+        window.addEventListener('mousemove', (e) => {
+            cursorX = e.clientX;
+            cursorY = e.clientY;
+            cursorDot.style.left = `${cursorX}px`;
+            cursorDot.style.top = `${cursorY}px`;
+        });
+
+        // Smooth Lerp loop for outline
+        function updateCursorOutline() {
+            const ease = 0.15; // smoothness factor
+            
+            outlineX += (cursorX - outlineX) * ease;
+            outlineY += (cursorY - outlineY) * ease;
+            
+            cursorOutline.style.left = `${outlineX}px`;
+            cursorOutline.style.top = `${outlineY}px`;
+            
+            requestAnimationFrame(updateCursorOutline);
+        }
+        requestAnimationFrame(updateCursorOutline);
+
+        // Hover expansions for links and buttons
+        const hoverTargets = document.querySelectorAll('a, button, input, select, textarea, .gallery-item, .burger-menu');
+        hoverTargets.forEach(target => {
+            target.addEventListener('mouseenter', () => {
+                document.body.classList.add('cursor-hovering');
+            });
+            target.addEventListener('mouseleave', () => {
+                document.body.classList.add('cursor-hovering');
+                // Ensure state returns
+                document.body.classList.remove('cursor-hovering');
+            });
+        });
+
+        /* ==========================================
+           5. Floating Particle Canvas Background
+           ========================================== */
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let particlesArray = [];
+        const numberOfParticles = 80;
+
+        // Resize Canvas to fit screen
+        function initCanvasSize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        initCanvasSize();
+        window.addEventListener('resize', initCanvasSize);
+
+        // Particle Constructor
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height + canvas.height; // start off-screen
+                this.size = Math.random() * 2 + 0.5; // fine embers
+                this.speedY = -(Math.random() * 0.4 + 0.1);
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.alpha = Math.random() * 0.7 + 0.1;
+                this.decay = Math.random() * 0.003 + 0.001;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                
+                // Cursor repulsion
+                const dx = this.x - cursorX;
+                const dy = this.y - cursorY;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 120) {
+                    const force = (120 - dist) / 120;
+                    this.x += (dx / dist) * force * 2;
+                    this.y += (dy / dist) * force * 2;
+                }
+
+                // If particle is too high or fades out, reset it
+                if (this.y < 0) {
+                    this.y = canvas.height + 20;
+                    this.x = Math.random() * canvas.width;
+                    this.alpha = Math.random() * 0.7 + 0.1;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(212, 175, 55, ${this.alpha})`;
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = '#D4AF37';
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Initialize particles
+        function initParticles() {
+            particlesArray = [];
+            for (let i = 0; i < numberOfParticles; i++) {
+                const p = new Particle();
+                p.y = Math.random() * canvas.height; // scatter at start
+                particlesArray.push(p);
+            }
+        }
+        initParticles();
+
+        // Loop animation
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        /* ==========================================
+           6. Sticky Glassmorphism Header & Active Link Tracking
+           ========================================== */
+        const headerNavbar = document.getElementById('navbar');
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            // Scroll class
+            if (window.scrollY > 50) {
+                headerNavbar.classList.add('scrolled');
+            } else {
+                headerNavbar.classList.remove('scrolled');
+            }
+
+            // Section Active tracking
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 250)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        /* ==========================================
+           7. Mobile Navigation Toggle
+           ========================================== */
+        const burgerMenu = document.getElementById('burgerMenu');
+        const navLinksMenu = document.getElementById('navLinks');
+
+        burgerMenu.addEventListener('click', () => {
+            burgerMenu.classList.toggle('active');
+            navLinksMenu.classList.toggle('active');
+        });
+
+        // Close nav when links are clicked on mobile
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                burgerMenu.classList.remove('active');
+                navLinksMenu.classList.remove('active');
+            });
+        });
+
+        /* ==========================================
+           8. Reveal on Scroll Animation System
+           ========================================== */
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Once animated, no need to track it again
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        /* ==========================================
+           9. 3D Tilt Glare Interactions on Product Cards
+           ========================================== */
+        const tiltCards = document.querySelectorAll('.tilt-card');
+        
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const widthCenter = rect.width / 2;
+                const heightCenter = rect.height / 2;
+                
+                const deltaX = x - widthCenter;
+                const deltaY = y - heightCenter;
+                
+                // Tilt card maximum 8 degrees
+                const rotateX = -(deltaY / heightCenter) * 8;
+                const rotateY = (deltaX / widthCenter) * 8;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                
+                // Dynamic glare overlay tracking mouse percentage coordinates
+                const glare = card.querySelector('.card-glare');
+                if (glare) {
+                    const percentX = (x / rect.width) * 100;
+                    const percentY = (y / rect.height) * 100;
+                    glare.style.background = `radial-gradient(circle at ${percentX}% ${percentY}%, rgba(255, 255, 255, 0.12) 0%, transparent 60%)`;
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                const glare = card.querySelector('.card-glare');
+                if (glare) {
+                    glare.style.background = 'transparent';
+                }
+            });
+        });
+
+        /* ==========================================
+           10. Statistics Count-Up Intersection Animation
+           ========================================== */
+        const statsSection = document.querySelector('.stats-container');
+        const statNumbers = document.querySelectorAll('.stat-number');
+        let animatedStats = false;
+
+        const statsObserver = new IntersectionObserver((entries, observer) => {
+            const [entry] = entries;
+            if (entry.isIntersecting && !animatedStats) {
+                animatedStats = true;
+                statNumbers.forEach(stat => {
+                    const target = parseInt(stat.getAttribute('data-target'));
+                    const suffix = stat.getAttribute('data-suffix') || '';
+                    const duration = 2000; // 2 seconds animate
+                    const steps = 60;
+                    const increment = target / steps;
+                    let currentVal = 0;
+                    let step = 0;
+
+                    const interval = setInterval(() => {
+                        currentVal += increment;
+                        step++;
+                        if (step >= steps) {
+                            stat.textContent = target.toLocaleString() + suffix;
+                            clearInterval(interval);
+                        } else {
+                            stat.textContent = Math.floor(currentVal).toLocaleString() + suffix;
+                        }
+                    }, duration / steps);
+                });
+                observer.unobserve(statsSection);
+            }
+        }, {
+            threshold: 0.2
+        });
+
+        if (statsSection) statsObserver.observe(statsSection);
+
+        /* ==========================================
+           11. Testimonials Slide Controller
+           ========================================== */
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('.nav-dot');
+        const testimonialSlider = document.getElementById('testimonialSlider');
+        let testimonialInterval;
+
+        function showSlide(index) {
+            slideIndex = index;
+            testimonialSlider.style.transform = `translateX(-${slideIndex * 33.333}%)`;
+            
+            // Manage dots classes
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[slideIndex].classList.add('active');
+        }
+
+        function currentSlide(index) {
+            clearInterval(testimonialInterval); // Reset timer on click
+            showSlide(index);
+            startTestimonialsAutoplay();
+        }
+
+        function startTestimonialsAutoplay() {
+            testimonialInterval = setInterval(() => {
+                let nextSlide = (slideIndex + 1) % slides.length;
+                showSlide(nextSlide);
+            }, 6000); // 6 seconds slide duration
+        }
+        startTestimonialsAutoplay();
+
+        /* ==========================================
+           12. Lightbox Gallery Controller
+           ========================================== */
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+
+        function openLightbox(element) {
+            const img = element.querySelector('.gallery-img');
+            const title = element.querySelector('.gallery-title').innerText;
+            const category = element.querySelector('.gallery-cat').innerText;
+            
+            lightboxImg.src = img.src;
+            lightboxCaption.innerText = `${category} - ${title}`;
+            lightboxModal.classList.add('active');
+            
+            // Prevent body scrolling
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close on ESC key
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        /* ==========================================
+           13. Back to Top Button
+           ========================================== */
+        const backToTopBtn = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 500) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
